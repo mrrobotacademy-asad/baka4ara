@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية مستر روبوت للتدريب وتعليم البرمجة والذكاء الإصطناعي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Fira+Code:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --success-color: #2ea44f;
+            --danger-color: #f85149;
+            --warning-color: #f0883e;
+            --border-color: #30363d;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            max-width: 120px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            margin: 10px 0 5px 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s, opacity 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn:disabled {
+            background-color: #21262d;
+            color: #8b949e;
+            cursor: not-allowed;
+        }
+
+        .btn-youtube {
+            background-color: #ff0000;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+        }
+
+        .btn-check {
+            background-color: #8957e5;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .timer-box {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--warning-color);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-family: 'Fira Code', monospace;
+            z-index: 1000;
+        }
+
+        pre,
+        .code-editor {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Fira Code', monospace;
+            overflow-x: auto;
+            color: #ff7b72;
+        }
+
+        .editor-container {
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .editor-header {
+            background-color: #1f242c;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .code-editor {
+            width: 100%;
+            height: 140px;
+            background-color: #0d1117;
+            color: #79c0ff;
+            border: none;
+            resize: vertical;
+            box-sizing: border-box;
+            font-size: 1rem;
+            line-height: 1.5;
+            padding: 15px;
+        }
+
+        .code-editor:focus {
+            outline: none;
+        }
+
+        .console-output {
+            background-color: #05070a;
+            border-top: 1px solid var(--border-color);
+            padding: 15px;
+            font-family: 'Fira Code', monospace;
+            direction: ltr;
+            text-align: left;
+            min-height: 50px;
+            color: #58a6ff;
+            white-space: pre-wrap;
+        }
+
+        .console-title {
+            font-size: 0.8rem;
+            color: #8b949e;
+            margin-bottom: 5px;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .badge {
+            background-color: #21262d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-block {
+            margin: 15px 0;
+            padding: 10px 15px;
+            border-left: 4px solid var(--accent-color);
+            background-color: rgba(88, 166, 255, 0.1);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .info-block.mistake {
+            border-left-color: var(--danger-color);
+            background-color: rgba(248, 81, 73, 0.1);
+        }
+
+        .info-block.challenge {
+            border-left-color: var(--warning-color);
+            background-color: rgba(240, 136, 62, 0.1);
+        }
+
+        .breakdown-list {
+            padding-right: 20px;
+            margin: 10px 0;
+        }
+
+        .breakdown-list li {
+            margin-bottom: 5px;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .option-item {
+            margin-bottom: 12px;
+            background-color: var(--bg-color);
+            padding: 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: #1f242c;
+        }
+
+        .option-item input {
+            margin-left: 12px;
+            cursor: pointer;
+        }
+
+        .option-item.correct {
+            background-color: rgba(46, 164, 79, 0.15) !important;
+            border-color: var(--success-color) !important;
+        }
+
+        .option-item.wrong {
+            background-color: rgba(248, 81, 73, 0.15) !important;
+            border-color: var(--danger-color) !important;
+        }
+
+        .feedback-msg {
+            font-weight: bold;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .certificate-box {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 8px double var(--accent-color);
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            color: #fff;
+            margin-top: 20px;
+        }
+
+        .certificate-box h2 {
+            color: #ffd700;
+            font-size: 2.2rem;
+            margin-top: 0;
+        }
+
+        .certificate-box .student-name {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        #quiz-container,
+        #result-container {
+            display: none;
+        }
+
+        .interactive-tab {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .interactive-tab-header {
+            background-color: #1f242c;
+            padding: 12px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .interactive-tab-header:hover {
+            background-color: #282e38;
+        }
+
+        .interactive-tab-content {
+            padding: 15px;
+            background-color: var(--bg-color);
+            display: none;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .interactive-tab.active .interactive-tab-content {
+            display: block;
+        }
+
+        .interactive-tab-header::after {
+            content: '📂';
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .interactive-tab.active .interactive-tab-header::after {
+            content: '📂';
+            transform: rotate(90deg);
+        }
+
+        /* تنسيق إضافي للشرح المطور */
+        .concept-details {
+            background-color: rgba(88, 166, 255, 0.05);
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-right: 3px solid var(--accent-color);
+        }
+        .concept-details strong {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="timer-box" id="timer-box" style="display: none;">الوقت المتبقي: <span id="timer-display">60:00</span>
+    </div>
+
+    <header>
+        <img src="https://i.postimg.cc/H8J4gQj6/image.png" alt="لوجو أكاديمية مستر روبوت" class="logo">
+        <h1>أكاديمية مستر روبوت</h1>
+        <p>مهندس / أندرو مجدي</p>
+        <a href="https://youtube.com/@mrrobotacademy?si=OnsqGekQOfPy-_QL" target="_blank" class="btn btn-youtube">قناة
+            اليوتيوب الرسمية</a>
+    </header>
+
+    <div class="container">
+
+        <section class="card" id="lessons-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>📚 المحاضرة والشرح التفاعلي</h2>
+                <span class="badge" id="lesson-progress">الدرس 1 من 40</span>
+            </div>
+
+            <div id="lesson-content-area"></div>
+
+            <div class="nav-controls">
+                <button class="btn" id="prev-lesson-btn" onclick="navigateLesson(-1)">⬅ الدرس السابق</button>
+                <button class="btn" id="next-lesson-btn" onclick="navigateLesson(1)">الدرس التالي ➡</button>
+            </div>
+        </section>
+
+        <section id="quiz-setup" class="card">
+            <h2>📝 اختبار جافا سكريبت التفاعلي الشامل (50 سؤال)</h2>
+            <p>يرجى إدخال اسمك ثلاثي.</p>
+            <div class="input-group">
+                <label for="student-name-input">اسم الطالب / الطالبة:</label>
+                <input type="text" id="student-name-input" placeholder="اكتب اسمك الثلاثي هنا...">
+            </div>
+            <button class="btn" style="width: 100%; margin: 10px 0;" onclick="startQuiz()">ابدأ الاختبار التفاعلي الآن
+                🚀</button>
+        </section>
+
+        <section id="quiz-container" class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 id="question-title">السؤال الحالي:</h2>
+                <span class="badge" id="quiz-progress">السؤال 1 من 50</span>
+            </div>
+
+            <div id="dynamic-quiz-area"></div>
+
+            <div id="feedback-area"></div>
+
+            <div class="nav-controls">
+                <button class="btn" id="prev-quiz-btn" onclick="navigateQuiz(-1)">السابق</button>
+                <button class="btn btn-check" id="check-ans-btn" onclick="checkCurrentAnswer()">التحقق من الإجابة
+                    🔍</button>
+                <button class="btn" id="next-quiz-btn" onclick="navigateQuiz(1)">التالي</button>
+            </div>
+
+            <button type="button" class="btn"
+                style="background-color: var(--success-color); width: 100%; margin-top: 25px;"
+                onclick="submitQuiz()">تأكيد إنهاء الاختبار بالكامل وإرسال الإجابات ✔</button>
+        </section>
+
+        <section id="result-container" class="card">
+            <h2>🎉 نتيجة الاختبار النهائية</h2>
+            <p id="score-summary"></p>
+
+            <div class="certificate-box" id="certificate">
+                <h2>تقرير الأكاديمية الرسمي</h2>
+                <p>تقرير شامل بأن الطالب/الطالبة:</p>
+                <div class="student-name" id="cert-name">طالب أكاديمية مستر روبوت</div>
+                <p>قد أتم الواجبات والاختبار لـ <b>مبادئ لغة JavaScript الأساسية والتصحيح التفاعلي المطور</b></p>
+                <p id="cert-score">بدرجة: 100%</p>
+                <div style="margin-top: 30px; font-size: 0.9rem; color: #8892b0;">تم الاعتماد ومراجعة الأداء برمجياً
+                    بنجاح 🤖</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <button class="btn btn-whatsapp" onclick="shareToWhatsApp()">إرسال التقرير على الواتساب 📱</button>
+                <button class="btn" style="background-color: #6e7681;" onclick="location.reload()">إعادة الاختبار
+                    والدروس 🔄</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- أولاً: مصفوفة الشرح التفاعلي كاملة (40 نقطة فريدة ومبتكرة) ---
+        // تم توسيع الشرح والتوضيح في كل نقطة لإثراء المعلومة
+
+        const lessonsData = [{
+            title: "1. ما هي الدالة (Function)؟ ⚙️",
+            level: "Beginner",
+            code: `function greet() {\n  console.log("Hello");\n}\ngreet();`,
+            concept: "الدالة عبارة عن مجموعة أوامر يمكن تشغيلها عند الحاجة بدلاً من تكرار الكود. تخيلها كوصفة طبخ: تكتبها مرة واحدة وتستخدمها كلما أردت تحضير الطبق.",
+            realWorld: "مثل زر تشغيل الغسالة، عند الضغط عليه تنفذ سلسلة خطوات جاهزة (تعبئة ماء، دوران، تصريف) دون أن تكرر الخطوات يدوياً.",
+            breakdown: ["إنشاء الدالة باستخدام الكلمة المفتاحية function.", "وضع الأوامر التي تريد تنفيذها داخل الأقواس المجعدة {}.",
+                "استدعاؤها بالاسم متبوعاً بـ () لتنفيذ الأوامر."
+            ],
+            mental: "الدالة صندوق يحتوي مهمة محددة، كلما احتجت للمهمة افتح الصندوق وشغله.",
+            mistake: "نسيان استدعاء الدالة بعد إنشائها، فتظل مخزنة دون تنفيذ.",
+            pro: "استخدم الدوال لتقليل تكرار الكود وتنظيم البرنامج بشكل أفضل.",
+            challenge: "أنشئ دالة تطبع اسمك، ثم استدعها."
+        }, {
+            title: "2. استدعاء الدالة 📞",
+            level: "Beginner",
+            code: `function hello() {\n  console.log("Hi");\n}\nhello();`,
+            concept: "إنشاء الدالة وحده لا يشغلها، بل يجب استدعاؤها باستخدام اسمها متبوعاً بـ ()، وإلا ستظل مجرد تعريف مخزن في الذاكرة.",
+            realWorld: "كتابة رقم الهاتف في دفتر العناوين لا يكفي، يجب أن تطلب من الهاتف إجراء الاتصال بالرقم.",
+            breakdown: ["إنشاء الدالة وتخزين الأوامر داخلها.", "استدعاؤها بالاسم hello() .", "تنفيذ الأوامر الموجودة داخلها عند الاستدعاء."],
+            mental: "الدالة نائمة حتى يتم استدعاؤها، عندها تستيقظ وتنفذ مهامها.",
+            mistake: "كتابة اسم الدالة بدون () مما يعيد تعريف الدالة نفسها بدلاً من تنفيذها.",
+            pro: "تأكد من الاستدعاء بعد التعريف، وافهم الفرق بين التعريف والتنفيذ.",
+            challenge: "استدع الدالة hello مرتين لتطبع 'Hi' مرتين."
+        }, {
+            title: "3. Function Parameters 🎯",
+            level: "Beginner",
+            code: `function greet(name) {\n  console.log(name);\n}\ngreet("Ali");`,
+            concept: "المعاملات Parameters هي متغيرات مؤقتة داخل الدالة تستقبل البيانات التي ترسلها عند الاستدعاء، مما يجعل الدالة مرنة وقابلة للتعامل مع قيم مختلفة.",
+            realWorld: "مثل كتابة اسم الشخص على رسالة قبل إرسالها؛ كل مرة تكتب اسماً مختلفاً وتُرسل له نفس النموذج.",
+            breakdown: ["name هو معامل (Parameter) يعمل كمتغير مؤقت.", "القيمة 'Ali' تُرسل كوسيط (Argument) عند الاستدعاء.",
+                "تتم طباعة القيمة المرسلة داخل الدالة."
+            ],
+            mental: "المعاملات هي أبواب دخول البيانات إلى الدالة، كل باب يستقبل قيمة محددة.",
+            mistake: "الخلط بين المعامل (الذي يُعرّف داخل الدالة) والوسيط (القيمة التي تُرسل عند الاستدعاء).",
+            pro: "اختر أسماء معبرة للمعاملات لتوضيح الغرض منها، مثل name بدلاً من x.",
+            challenge: "أنشئ معامل باسم age وأضفه للدالة لتطبع العمر مع الاسم."
+        }, {
+            title: "4. أكثر من Parameter 📦",
+            level: "Beginner",
+            code: `function info(name, age) {\n  console.log(name, age);\n}\ninfo("Ali", 20);`,
+            concept: "يمكن للدالة استقبال أكثر من قيمة عبر عدة معاملات، وهذا يجعلها قادرة على معالجة بيانات متعددة في نفس الوقت.",
+            realWorld: "استمارة تسجيل تطلب الاسم والعمر والبريد الإلكتروني معاً في نموذج واحد.",
+            breakdown: ["معامل أول (name) يستقبل الاسم.", "معامل ثانٍ (age) يستقبل العمر.",
+                "يتم استخدام كلا المعاملين داخل الدالة لطباعة المعلومات."
+            ],
+            mental: "كل معامل يمثل خانة مستقلة في نموذج الدالة، يمكن ملؤها بقيم مختلفة.",
+            mistake: "إرسال عدد قيم أقل من المطلوب، مما يؤدي إلى ظهور undefined للقيم الناقصة.",
+            pro: "رتب المعاملات منطقياً بحيث يكون الأكثر أهمية أولاً، وحدد عددها حسب الحاجة.",
+            challenge: "أضف city كمعامل ثالث واطبع الاسم والعمر والمدينة."
+        }, {
+            title: "5. Return Statement ↩️",
+            level: "Beginner",
+            code: `function sum(a, b) {\n  return a + b;\n}\nconsole.log(sum(3, 4));`,
+            concept: "return هي الكلمة المفتاحية التي تعيد قيمة محددة من داخل الدالة إلى الخارج، بحيث يمكن استخدام هذه القيمة في أي مكان آخر في البرنامج.",
+            realWorld: "مثل آلة البيع التي تأخذ عملة وتُعطيك منتجاً؛ الدالة تأخذ مدخلات وتُعيد مخرجات.",
+            breakdown: ["استقبال البيانات عبر المعاملات a و b.", "حساب المجموع داخل الدالة.",
+                "إرجاع النتيجة إلى الخارج باستخدام return ليتم استخدامها."
+            ],
+            mental: "return هو باب الخروج الذي يُسلّم النتيجة النهائية إلى من استدعى الدالة.",
+            mistake: "استخدام console.log بدل return عند الحاجة إلى قيمة قابلة للتخزين أو المعالجة.",
+            pro: "استخدم return عندما تريد استغلال نتيجة الدالة في عمليات أخرى، وليس فقط عرضها.",
+            challenge: "عدّل الدالة لتعيد حاصل الضرب بدلاً من الجمع."
+        }, {
+            title: "6. حفظ القيمة المعادة 💾",
+            level: "Beginner",
+            code: `function sum(a, b) { return a + b; }\nlet result = sum(2, 3);\nconsole.log(result);`,
+            concept: "يمكن تخزين القيمة التي تُعيدها الدالة داخل متغير، مما يتيح استخدامها أكثر من مرة أو إجراء عمليات إضافية عليها.",
+            realWorld: "استلام فاتورة من المطعم ثم حفظها في ملف للرجوع إليها لاحقاً بدلاً من حسابها كل مرة.",
+            breakdown: ["تشغيل الدالة وإرجاع القيمة.", "استلام القيمة من الدالة وتخزينها في المتغير result.",
+                "طباعة القيمة المخزنة أو استخدامها في أي وقت."
+            ],
+            mental: "return تُسلّمك نتيجة جاهزة، والمتغير يحفظها لك لتستخدمها متى شئت.",
+            mistake: "نسيان حفظ القيمة عند الحاجة، مما يضيع النتيجة بعد تنفيذ الدالة.",
+            pro: "استفد من النتائج المعادة بتخزينها في متغيرات لإعادة استخدامها لاحقاً.",
+            challenge: "احفظ نتيجة sum(5,7) في متغير واطبعه."
+        }, {
+            title: "7. الفرق بين return و console.log",
+            level: "Beginner",
+            code: `function test() {\n  return 5;\n}\nlet val = test();\nconsole.log(val);`,
+            concept: "return تُعيد قيمة يمكن تخزينها أو استخدامها في العمليات، بينما console.log يطبع القيمة على الشاشة فقط ولا يُعيدها، فكل منهما له دور مختلف تماماً.",
+            realWorld: "الطابعة تعرض الورقة (طباعة) لكنها لا تعيدها للنظام لتخزينها؛ بينما return كأنك تستلم المنتج بيدك.",
+            breakdown: ["return تعيد القيمة للمتغير الذي استدعى الدالة.", "console.log يعرض القيمة على وحدة التحكم.",
+                "لكل منهما استخدام مختلف؛ الأول للتخزين والثاني للعرض."
+            ],
+            mental: "الطباعة ليست إرجاعاً؛ الطباعة عرض، والإرجاع تسليم.",
+            mistake: "اعتبار الطباعة (console.log) نتيجة قابلة للتخزين، وهذا غير صحيح.",
+            pro: "أعد البيانات باستخدام return ثم اطبعها عند الحاجة باستخدام console.log.",
+            challenge: "جرب استخدام console.log داخل الدالة بدلاً من return ولاحظ الفرق."
+        }, {
+            title: "8. دالة جمع بسيطة ➕",
+            level: "Beginner",
+            code: `function add(a, b) {\n  return a + b;\n}\nconsole.log(add(5, 3));`,
+            concept: "الدوال مثالية لتنفيذ العمليات المتكررة مثل الجمع، حيث تكتب العملية مرة واحدة وتستخدمها عدة مرات بقيم مختلفة.",
+            realWorld: "آلة حاسبة صغيرة مخصصة للجمع؛ تضغط على الزر وتدخل الأرقام فتحصل على الناتج.",
+            breakdown: ["استقبال رقمين عبر المعاملات a و b.", "جمعهما باستخدام عملية الجمع + .",
+                "إرجاع الناتج باستخدام return ليُستخدم أو يُطبع."
+            ],
+            mental: "كل مهمة متكررة يمكن تحويلها إلى دالة لتوفير الوقت والجهد.",
+            mistake: "نسيان return مما يجعل الدالة تُعيد undefined.",
+            pro: "اجعل الدالة تؤدي وظيفة واحدة فقط (مبدأ Single Responsibility) لتكون واضحة وسهلة الصيانة.",
+            challenge: "أنشئ دالة subtract للطرح بنفس النمط."
+        }, {
+            title: "9. دالة ضرب ✖️",
+            level: "Beginner",
+            code: `function multiply(a, b) {\n  return a * b;\n}\nconsole.log(multiply(4, 5));`,
+            concept: "يمكن للدوال تنفيذ أي عملية حسابية أو منطقية، والضرب مثال بسيط على ذلك.",
+            realWorld: "آلة لحساب عدد الصناديق الكلي في مستودع بضرب عدد الصفوف في عدد الأعمدة.",
+            breakdown: ["مدخلات: رقمين a و b .", "عملية ضرب a * b .", "إرجاع النتيجة النهائية."],
+            mental: "الدالة تعالج البيانات المدخلة وتُخرج نتيجة معالجة.",
+            mistake: "إرسال نصوص (Strings) بدلاً من أرقام، مما يؤدي إلى سلوك غير متوقع.",
+            pro: "تحقق من نوع البيانات المُرسلة للدالة لتجنب الأخطاء.",
+            challenge: "أنشئ دالة divide للقسمة."
+        }, {
+            title: "10. إعادة استخدام الدوال ♻️",
+            level: "Beginner",
+            code: `function add(a, b) { return a + b; }\nconsole.log(add(1, 2));\nconsole.log(add(5, 7));`,
+            concept: "الدالة الواحدة يمكن تشغيلها مرات كثيرة بقيم مختلفة، وهذا هو جوهر إعادة استخدام الكود (Code Reusability).",
+            realWorld: "استخدام نفس المفتاح لفتح الباب كل يوم؛ لا تصنع مفتاحاً جديداً كل مرة.",
+            breakdown: ["تعريف الدالة مرة واحدة فقط.", "استدعاءات متعددة بقيم مختلفة.",
+                "توفير الوقت والجهد وتقليل حجم الكود."
+            ],
+            mental: "اكتب الكود مرة واحدة ثم استخدمه مرات لا تحصى.",
+            mistake: "تكرار كتابة نفس الكود في عدة أماكن بدلاً من إنشاء دالة واحدة.",
+            pro: "كلما رأيت كوداً يتكرر، حوّله إلى دالة فوراً.",
+            challenge: "استدع دالة الجمع 3 مرات بقيم مختلفة واطبع النتائج."
+        }, {
+            title: "11. Math Object 🧮",
+            level: "Beginner",
+            code: `console.log(Math.PI);`,
+            concept: "Math هو كائن مدمج في JavaScript يوفر مجموعة من الخصائص والدوال الرياضية الجاهزة مثل PI، الجذر التربيعي، الدوال المثلثية وغيرها.",
+            realWorld: "صندوق أدوات رياضيات داخل JavaScript، كل أداة فيه جاهزة للاستخدام الفوري.",
+            breakdown: ["Math كائن جاهز في اللغة.", "يحوي دوال وثوابت رياضية.", "يمكن استخدامه مباشرة دون تعريف."],
+            mental: "مكتبة أدوات رياضية متكاملة، كل ما تحتاجه موجود فيها.",
+            mistake: "كتابة math بحروف صغيرة (math) بدلاً من Math بحرف M كبير.",
+            pro: "استفد من الدوال الجاهزة في Math لتوفير الوقت وتجنب إعادة اختراع العجلة.",
+            challenge: "اطبع Math.E (قيمة الثابت الطبيعي)."
+        }, {
+            title: "12. Math.round() 🔵",
+            level: "Beginner",
+            code: `console.log(Math.round(4.6));`,
+            concept: "Math.round() تُقرّب الرقم العشري إلى أقرب عدد صحيح وفقاً لقاعدة التقريب المعروفة: .5 أو أكثر تُرفع، وأقل من .5 تُنزل.",
+            realWorld: "تقريب فاتورة إلى أقرب جنيه لتسهيل الدفع، أو تقريب درجة الطالب.",
+            breakdown: ["4.6 جزءه العشري .6 أكبر من .5.", "يُقرّب إلى 5.", "يعيد عدداً صحيحاً خالياً من الكسور."],
+            mental: "تقريب طبيعي كما نتعلم في المدرسة: إذا كان الكسر نصف فأكثر نرفع، وإلا ننزل.",
+            mistake: "توقع النزول دائماً أو الرفع دائماً، بل يعتمد على قيمة الكسر.",
+            pro: "مفيد جداً عند عرض الأرقام للمستخدم بشكل مقرّب وسهل القراءة.",
+            challenge: "جرّب Math.round(4.4) وشاهد النتيجة."
+        }, {
+            title: "13. أمثلة على Math.round",
+            level: "Beginner",
+            code: `console.log(Math.round(2.3));\nconsole.log(Math.round(2.8));`,
+            concept: "الأرقام الأقل من .5 تُنزل إلى العدد الصحيح الأصغر، والأكبر أو المساوية لـ .5 تُرفع إلى العدد الصحيح الأكبر.",
+            realWorld: "تقريب الدرجات النهائية في الامتحانات: 84.4 تصبح 84، و84.5 تصبح 85.",
+            breakdown: ["2.3: الكسر .3 أقل من .5 → تُنزل إلى 2.", "2.8: الكسر .8 أكبر من .5 → تُرفع إلى 3.",
+                "القاعدة ثابتة ومطبقة على جميع الأرقام."
+            ],
+            mental: "انظر للجزء العشري وقرر بناءً على قيمته: أقل من نصف تنزل، نصف أو أكثر ترفع.",
+            mistake: "نسيان قاعدة 0.5 وتوقع نتائج خاطئة.",
+            pro: "اختبر الحالات المختلفة لفهم سلوك الدالة بشكل كامل.",
+            challenge: "ماذا تعطي Math.round(7.5)؟ جربها."
+        }, {
+            title: "14. Math.floor() ⬇️",
+            level: "Beginner",
+            code: `console.log(Math.floor(4.9));`,
+            concept: "Math.floor() تُعيد العدد الصحيح الأصغر دائماً، أي تنزل للأسفل بغض النظر عن قيمة الكسر، حتى لو كان .999.",
+            realWorld: "النزول للطابق السفلي مهما كان الفرق بسيطاً؛ إذا كنت في الطابق 4.9 فأنت في الطابق 4.",
+            breakdown: ["تأخذ الرقم 4.9.", "تتجاهل الكسر تماماً.", "تُعيد العدد الصحيح الأصغر وهو 4."],
+            mental: "floor تعني 'أرضية'، أي تنزل إلى الأرضية السفلية دائماً.",
+            mistake: "الخلط بين floor و round، فكل منهما له سلوك مختلف.",
+            pro: "مفيد جداً لحساب الفهارس في المصفوفات أو عند الحاجة لأعداد صحيحة بدون تقريب.",
+            challenge: "جرّب Math.floor(8.1) ولاحظ النتيجة."
+        }, {
+            title: "15. مقارنة round و floor",
+            level: "Beginner",
+            code: `console.log(Math.round(4.9));\nconsole.log(Math.floor(4.9));`,
+            concept: "round يُقرّب لأقرب عدد صحيح، بينما floor ينزل دائماً للأسفل دون النظر لقيمة الكسر، وهذا فرق جوهري.",
+            realWorld: "شخص يختار الأقرب (round) وآخر يختار الأسفل فقط (floor)، كل حسب حاجته.",
+            breakdown: ["Math.round(4.9) = 5 (لأن .9 > .5).", "Math.floor(4.9) = 4 (ينزل دائماً).",
+                "الفرق واضح: الأول يعتمد على القيمة، والثاني ثابت."
+            ],
+            mental: "حدد هدفك أولاً: هل تريد تقريباً طبيعياً أم نزولاً قسرياً؟",
+            mistake: "اختيار الدالة الخطأ للغرض المطلوب.",
+            pro: "افهم جيداً النتيجة التي تريدها قبل اختيار الدالة المناسبة.",
+            challenge: "قارن بين round و floor للرقم 4.2 ولاحظ الفرق."
+        }, {
+            title: "16. Math.max() 🏆",
+            level: "Intermediate",
+            code: `console.log(Math.max(3, 8, 2));`,
+            concept: "Math.max() تُعيد أكبر قيمة بين مجموعة من الأرقام، وهي مفيدة جداً للمقارنات.",
+            realWorld: "اختيار أعلى درجة في الصف، أو تحديد الفائز في مسابقة.",
+            breakdown: ["تفحص جميع القيم المرسلة.", "تحدد القيمة الأعلى بينهم.", "تُعيدها كقيمة وحيدة."],
+            mental: "مسابقة للبحث عن الفائز الذي حصل على أعلى رقم.",
+            mistake: "إرسال مصفوفة مباشرة دون استخدام Spread Operator (... )، فالدالة تنتظر قيماً مفردة.",
+            pro: "ممتاز للمقارنات السريعة واختيار القيمة العظمى.",
+            challenge: "ابحث عن الأكبر بين 10 و 50 و 30."
+        }, {
+            title: "17. Math.min() 🎯",
+            level: "Intermediate",
+            code: `console.log(Math.min(3, 8, 2));`,
+            concept: "Math.min() تُعيد أصغر قيمة بين مجموعة من الأرقام، وهي عكس Math.max.",
+            realWorld: "البحث عن أقل سعر بين عدة عروض، أو تحديد أقل درجة حرارة.",
+            breakdown: ["فحص جميع القيم.", "اختيار الأصغر بينهم.", "إرجاع القيمة الصغرى."],
+            mental: "صيد أقل رقم بين مجموعة أرقام.",
+            mistake: "الخلط بين min و max واستخدام الدالة الخاطئة.",
+            pro: "مفيد جداً لتحليل البيانات وإيجاد القيم الدنيا.",
+            challenge: "ابحث عن الأصغر بين 7 و 1 و 5."
+        }, {
+            title: "18. استخدام max داخل دالة",
+            level: "Intermediate",
+            code: `function biggest(a, b) {\n  return Math.max(a, b);\n}\nconsole.log(biggest(10, 25));`,
+            concept: "يمكن دمج دوال Math داخل دوال مخصصة لتوسيع وظائفها وتخصيصها حسب الحاجة.",
+            realWorld: "آلة تستخدم أداة داخلية (Math.max) لاتخاذ القرار، ثم تعيد النتيجة.",
+            breakdown: ["استقبال قيمتين عبر المعاملات.", "استخدام Math.max للمقارنة بينهما.",
+                "إرجاع النتيجة النهائية من الدالة المخصصة."
+            ],
+            mental: "الدوال تتعاون معاً؛ دالة تستخدم أخرى لإنجاز مهمتها.",
+            mistake: "إعادة كتابة منطق المقارنة يدوياً بدلاً من استخدام Math.max الجاهزة.",
+            pro: "استفد من الأدوات الجاهزة لتوفير الوقت وتقليل الأخطاء.",
+            challenge: "أنشئ دالة smallest تستخدم Math.min."
+        }, {
+            title: "19. استخدام min داخل دالة",
+            level: "Intermediate",
+            code: `function smallest(a, b) {\n  return Math.min(a, b);\n}\nconsole.log(smallest(10, 25));`,
+            concept: "تبسيط العمليات عبر الدوال الجاهزة يجعل الكود أكثر وضوحاً وسهولة في الفهم.",
+            realWorld: "مساعد يبحث عن أقل قيمة لك ويعيدها لك بسرعة.",
+            breakdown: ["استقبال قيمتين.", "مقارنتهما باستخدام Math.min.", "إرجاع الأصغر."],
+            mental: "اختصر العمل باستخدام أدوات جاهزة بدلاً من كتابة منطق معقد.",
+            mistake: "تعقيد الحل بلا داعٍ عندما يكون هناك حل بسيط جاهز.",
+            pro: "استخدم أبسط حل ممكن، وفضّل الأدوات الجاهزة على الكتابة اليدوية.",
+            challenge: "اختبر الدالة بعدة أرقام مختلفة."
+        }, {
+            title: "20. Math.random() 🎲",
+            level: "Intermediate",
+            code: `console.log(Math.random());`,
+            concept: "Math.random() تُعيد رقماً عشوائياً بين 0 (شامل) و 1 (غير شامل)، وتُستخدم في الألعاب والمحاكاة.",
+            realWorld: "رمي حجر نرد رقمي، أو اختيار فائز عشوائي في مسابقة.",
+            breakdown: ["تُولّد قيمة عشوائية.", "القيمة متغيرة في كل مرة.", "ضمن نطاق ثابت من 0 إلى 1."],
+            mental: "كل تشغيل يعطي احتمالاً جديداً ومختلفاً، مثل رمي النرد.",
+            mistake: "توقع نفس النتيجة كل مرة، فالدالة عشوائية بطبيعتها.",
+            pro: "مفيدة جداً للألعاب والتطبيقات التي تحتاج لعنصر المفاجأة.",
+            challenge: "اطبع القيمة 5 مرات ولاحظ اختلافها."
+        }, {
+            title: "21. أرقام عشوائية أكبر",
+            level: "Intermediate",
+            code: `console.log(Math.random() * 10);`,
+            concept: "يمكن توسيع نطاق الأرقام العشوائية بضرب الناتج في رقم مناسب، فمثلاً الضرب في 10 يعطي أرقاماً من 0 إلى 10.",
+            realWorld: "تكبير مساحة الاختيار، مثل اختيار رقم من 0 إلى 100.",
+            breakdown: ["تُولّد قيمة بين 0 و 1.", "تُضرب في 10 لتصبح بين 0 و 10.", "النطاق أصبح أكبر وأوسع."],
+            mental: "الضرب يوسع الحدود ويمنحك نطاقاً أوسع من الأرقام.",
+            mistake: "نسيان الضرب فتظل الأرقام بين 0 و 1 فقط.",
+            pro: "غيّر الرقم الذي تضرب به حسب النطاق الذي تريده.",
+            challenge: "اجعل النطاق من 0 إلى 100 باستخدام الضرب في 100."
+        }, {
+            title: "22. عدد صحيح عشوائي",
+            level: "Intermediate",
+            code: `console.log(Math.floor(Math.random() * 10));`,
+            concept: "دمج Math.random مع Math.floor يُنتج أعداداً صحيحة عشوائية، وهذا هو النمط الأكثر استخداماً.",
+            realWorld: "اختيار رقم تذكرة عشوائي أو تحديد عنصر عشوائي من قائمة.",
+            breakdown: ["توليد رقم عشوائي بين 0 و 1.", "توسيع النطاق بالضرب.", "إزالة الكسور باستخدام Math.floor."],
+            mental: "ثلاث خطوات متتالية: توليد، توسيع، تنزيل.",
+            mistake: "نسيان استخدام floor فتظل الأرقام عشرية.",
+            pro: "هذا النمط هو المعيار الذهبي للأعداد الصحيحة العشوائية.",
+            challenge: "اجعل النطاق من 0 إلى 19 بتعديل الضرب."
+        }, {
+            title: "23. رقم من 1 إلى 10",
+            level: "Intermediate",
+            code: `console.log(Math.floor(Math.random() * 10) + 1);`,
+            concept: "إضافة 1 إلى النطاق تغير نقطة البداية من 0 إلى 1، لتصبح الأرقام من 1 إلى 10.",
+            realWorld: "نرد بأوجه من 1 إلى 10 بدلاً من 0 إلى 9.",
+            breakdown: ["تُولّد رقم بين 0 و 9.", "إضافة 1 تجعله بين 1 و 10.", "النطاق أصبح مرغوباً."],
+            mental: "حرّك النطاق للأمام بإضافة قيمة ثابتة.",
+            mistake: "نسيان +1 فتبدأ الأرقام من 0.",
+            pro: "افهم بداية ونهاية النطاق الذي تريده لتعديل الصيغة بشكل صحيح.",
+            challenge: "أنشئ رقماً عشوائياً من 1 إلى 6 (لنرد)."
+        }, {
+            title: "24. دالة رقم عشوائي",
+            level: "Intermediate",
+            code: `function getRandom() {\n  return Math.floor(Math.random() * 10) + 1;\n}\nconsole.log(getRandom());`,
+            concept: "تغليف منطق توليد الأرقام العشوائية داخل دالة يسهل إعادة استخدامه في أي مكان.",
+            realWorld: "آلة أرقام جاهزة للاستخدام في أي وقت تحتاج فيه لرقم عشوائي.",
+            breakdown: ["دالة جاهزة.", "تستخدم العشوائية.", "تُعيد رقماً صحيحاً عشوائياً."],
+            mental: "أعد استخدام المنطق بسهولة عبر دالة جاهزة.",
+            mistake: "كتابة نفس الكود العشوائي في كل مكان بدلاً من استخدام دالة.",
+            pro: "حوّل العمليات المتكررة إلى دوال لتوفير الوقت والجهد.",
+            challenge: "عدّل الدالة ليصبح الحد الأقصى 20 بدلاً من 10."
+        }, {
+            title: "25. جمع رقمين عشوائيين",
+            level: "Intermediate",
+            code: `function getRandom() { return Math.floor(Math.random() * 10) + 1; }\nfunction randomSum() {\n  return getRandom() + getRandom();\n}\nconsole.log(randomSum());`,
+            concept: "الدوال يمكن أن تستدعي دوال أخرى، وهذا يسمح ببناء منطق معقد من وحدات صغيرة.",
+            realWorld: "موظف يعتمد على موظفين آخرين لإنجاز مهمة أكبر.",
+            breakdown: ["استدعاء getRandom للحصول على رقم أول.", "استدعاء getRandom للحصول على رقم ثانٍ.",
+                "جمع النتيجتين وإرجاع المجموع."
+            ],
+            mental: "بناء طبقات من الدوال، كل طبقة تؤدي جزءاً من المهمة.",
+            mistake: "نسيان return في الدالة الخارجية فتكون النتيجة undefined.",
+            pro: "قسّم المنطق إلى أجزاء صغيرة كل جزء في دالة مستقلة.",
+            challenge: "اطبع ناتج randomSum عدة مرات."
+        }, {
+            title: "26. دالة تحسب المتوسط",
+            level: "Intermediate",
+            code: `function average(a, b) {\n  return (a + b) / 2;\n}\nconsole.log(average(6, 10));`,
+            concept: "الدوال مناسبة للمعادلات المتكررة مثل حساب المتوسط، حيث تكتب المعادلة مرة وتستخدمها بقيم مختلفة.",
+            realWorld: "حساب متوسط درجتين في مادة دراسية.",
+            breakdown: ["جمع الرقمين.", "قسمة المجموع على 2.", "إرجاع الناتج."],
+            mental: "خطوات واضحة ومحددة داخل دالة واحدة.",
+            mistake: "نسيان الأقواس في عملية القسمة (a + b) / 2.",
+            pro: "اكتب المعادلة بوضوح واستخدم الأقواس لتحديد أولويات العمليات.",
+            challenge: "أضف قيمة ثالثة لحساب متوسط ثلاثة أرقام."
+        }, {
+            title: "27. دالة تقرب المتوسط",
+            level: "Intermediate",
+            code: `function average(a, b) {\n  return Math.round((a + b) / 2);\n}\nconsole.log(average(6, 11));`,
+            concept: "دمج الحساب مع التقريب في دالة واحدة يعطي نتيجة جاهزة وسهلة القراءة.",
+            realWorld: "تقريب متوسط الدرجات لتكون أسهل في التقييم.",
+            breakdown: ["حساب المتوسط أولاً.", "تقريب الناتج باستخدام Math.round.", "إرجاع القيمة المقرّبة."],
+            mental: "سلسلة عمليات متتالية داخل return واحدة.",
+            mistake: "تقريب الأرقام قبل حساب المتوسط مما يعطي نتيجة غير دقيقة.",
+            pro: "رتب العمليات بشكل صحيح: احسب ثم قرّب.",
+            challenge: "استخدم Math.floor بدلاً من Math.round ولاحظ الفرق."
+        }, {
+            title: "28. Parameter مع Math.max",
+            level: "Intermediate",
+            code: `function winner(a, b) {\n  return Math.max(a, b);\n}\nconsole.log(winner(15, 40));`,
+            concept: "المعاملات تجعل الدالة مرنة وقابلة للتعامل مع أي قيم تُرسل لها، بدلاً من القيم الثابتة.",
+            realWorld: "مقارنة نتيجتين لأي لاعبين، الدالة تعمل مع أي أرقام.",
+            breakdown: ["استقبال قيمتين.", "مقارنتهما.", "إرجاع الأكبر."],
+            mental: "الدالة لا تهتم بالقيم مسبقاً، إنما تعالج ما يُرسل إليها.",
+            mistake: "تثبيت الأرقام داخل الدالة مما يفقدها مرونتها.",
+            pro: "اجعل المدخلات ديناميكية عبر المعاملات لاستخدام الدالة في سياقات متعددة.",
+            challenge: "أضف لاعباً ثالثاً وقارن بين الثلاثة."
+        }, {
+            title: "29. Return مبكر",
+            level: "Intermediate",
+            code: `function test() {\n  return 5;\n  console.log("لن تُطبع أبداً");\n}\nconsole.log(test());`,
+            concept: "بعد تنفيذ return تتوقف الدالة فوراً ولا تنفذ أي أوامر بعدها، وهذا مهم لتجنب الأخطاء.",
+            realWorld: "الخروج من المبنى ينهي الرحلة؛ لا يمكنك الخروج ثم العودة لإنهاء عمل آخر.",
+            breakdown: ["الوصول إلى return يعيد القيمة.", "يتوقف التنفيذ فوراً.", "الأوامر بعد return تُتجاهل."],
+            mental: "return هو نقطة نهاية الدالة، لا شيء بعده يُنفذ.",
+            mistake: "كتابة كود مهم بعد return مع توقع تنفيذه.",
+            pro: "ضع return في المكان الصحيح لضمان تنفيذ الأوامر المطلوبة قبل الخروج.",
+            challenge: "اختبر ذلك عملياً بكتابة دالة بها return ثم console.log بعدها."
+        }, {
+            title: "30. دالة التحقق من الأكبر",
+            level: "Intermediate",
+            code: `function compare(a, b) {\n  return Math.max(a, b);\n}\nconsole.log(compare(9, 3));`,
+            concept: "الدوال تبسط اتخاذ القرار وتجعل الكود أكثر وضوحاً وسهولة في الفهم.",
+            realWorld: "اختيار الفائز في سباق بين متسابقين.",
+            breakdown: ["مدخلات: قيمتان.", "مقارنة باستخدام Math.max.", "إرجاع الفائز."],
+            mental: "وظيفة واحدة واضحة ومحددة، سهلة الفهم والاستخدام.",
+            mistake: "إضافة مهام كثيرة لنفس الدالة مما يجعلها معقدة.",
+            pro: "حافظ على بساطة الدالة واجعلها تؤدي مهمة واحدة فقط.",
+            challenge: "أعد الدالة لتُعيد الأصغر بدلاً من الأكبر."
+        }, {
+            title: "31. تمرير ناتج دالة لدالة أخرى",
+            level: "Advanced",
+            code: `console.log(Math.round(Math.random() * 10));`,
+            concept: "يمكن تمرير نتيجة دالة مباشرة كوسيط لدالة أخرى، مما يسمح ببناء تعليمات برمجية مدمجة وقوية.",
+            realWorld: "عامل يسلم المنتج مباشرة للعامل التالي في خط الإنتاج.",
+            breakdown: ["تنفيذ Math.random() أولاً.", "ضرب الناتج في 10.", "تمرير الناتج إلى Math.round للتقريب."],
+            mental: "سلسلة معالجة: كل دالة تتعامل مع ناتج الدالة السابقة.",
+            mistake: "الخوف من تداخل الدوال، لكن التركيب (Composition) أسلوب قوي في البرمجة.",
+            pro: "استفد من تركيب الدوال لكتابة كود مدمج وفعال.",
+            challenge: "استخدم Math.floor بدلاً من Math.round في نفس التركيب."
+        }, {
+            title: "32. دالة إنشاء نرد",
+            level: "Advanced",
+            code: `function dice() {\n  return Math.floor(Math.random() * 6) + 1;\n}\nconsole.log(dice());`,
+            concept: "تطبيق عملي للعشوائية في محاكاة حجر النرد، مع فهم دقيق للنطاق المطلوب.",
+            realWorld: "محاكاة حجر نرد حقيقي بأوجه من 1 إلى 6.",
+            breakdown: ["عشوائي بين 0 و 0.999.", "ضرب في 6 يعطي 0-5.999.", "تنزيل و+1 يعطي 1-6."],
+            mental: "فهم النطاق مهم جداً للحصول على النتائج الصحيحة.",
+            mistake: "استخدام 5 بدلاً من 6 في الضرب، مما يعطي نطاقاً خاطئاً.",
+            pro: "اختبر النتائج عدة مرات للتحقق من صحة النطاق.",
+            challenge: "أنشئ دالة لنرد ذي 20 وجهاً (من 1 إلى 20)."
+        }, {
+            title: "33. حساب أعلى نتيجة",
+            level: "Advanced",
+            code: `function best(a, b, c) {\n  return Math.max(a, b, c);\n}\nconsole.log(best(70, 95, 88));`,
+            concept: "استغلال Math.max مع عدة قيم لإيجاد القيمة العظمى بسهولة.",
+            realWorld: "اختيار أعلى متسابق بين ثلاثة متنافسين.",
+            breakdown: ["استقبال ثلاث قيم.", "مقارنتها.", "إرجاع الأعلى."],
+            mental: "كل القيم تدخل المنافسة وتُخرج القيمة العليا فقط.",
+            mistake: "نسيان إرسال أحد المدخلات أو إرسال عدد أقل.",
+            pro: "استخدم Math.max عندما تريد إيجاد القيمة العظمى بسرعة.",
+            challenge: "أضف قيمة رابعة ووسّع الدالة."
+        }, {
+            title: "34. حساب أقل نتيجة",
+            level: "Advanced",
+            code: `function lowest(a, b, c) {\n  return Math.min(a, b, c);\n}\nconsole.log(lowest(70, 95, 88));`,
+            concept: "إيجاد الحد الأدنى بسهولة باستخدام Math.min، وهو عكس Math.max تماماً.",
+            realWorld: "البحث عن أرخص منتج بين ثلاث عروض.",
+            breakdown: ["مدخلات: ثلاث قيم.", "مقارنة.", "إرجاع الأصغر."],
+            mental: "عكس Math.max تماماً، تبحث عن الأسفل.",
+            mistake: "استبدالها خطأ بـ Math.max مما يعطي نتيجة عكسية.",
+            pro: "اختر الأداة المناسبة للغرض: max للعظمى و min للصغرى.",
+            challenge: "اختبر الدالة بأرقام سالبة."
+        }, {
+            title: "35. دالة مجموع ثلاثة أرقام",
+            level: "Advanced",
+            code: `function sum3(a, b, c) {\n  return a + b + c;\n}\nconsole.log(sum3(10, 20, 30));`,
+            concept: "إنشاء دوال مخصصة للحسابات المختلفة يجعل البرنامج أكثر تنظيماً وقابلية للصيانة.",
+            realWorld: "جمع مشتريات متعددة في الفاتورة.",
+            breakdown: ["ثلاث قيم مدخلة.", "جمعها.", "إرجاع المجموع."],
+            mental: "الدوال تبسط العمليات وتجعل الكود أكثر قراءة.",
+            mistake: "نسيان أحد الأرقام أو إرسال عدد أقل من المعاملات.",
+            pro: "اجعل أسماء الدوال واضحة وتعكس ما تفعله.",
+            challenge: "أنشئ دالة sum4 لجمع أربعة أرقام."
+        }, {
+            title: "36. لعبة تخمين رقم",
+            level: "Advanced",
+            code: `let secret = Math.floor(Math.random() * 10) + 1;\nconsole.log("الرقم السري هو:", secret);`,
+            concept: "العشوائية أساس كثير من الألعاب، ويمكن استخدامها لإنشاء ألعاب تخمين وألغاز.",
+            realWorld: "اختيار رقم سري للمسابقة، وعلى اللاعب تخمينه.",
+            breakdown: ["إنشاء رقم عشوائي سري.", "إخفاؤه عن المستخدم في اللعبة الحقيقية.",
+                "مقارنته بتخمين المستخدم لاحقاً."
+            ],
+            mental: "كل لعبة تحتاج حالة داخلية، والرقم السري جزء من هذه الحالة.",
+            mistake: "كشف الرقم للمستخدم مباشرة بدلاً من إخفائه.",
+            pro: "استخدم Math.random بحكمة في تطبيقاتك التفاعلية.",
+            challenge: "غيّر النطاق إلى 50 واجعل اللعبة أكثر صعوبة."
+        }, {
+            title: "37. دالة تعيد نتيجة مقربة",
+            level: "Advanced",
+            code: `function price(v) {\n  return Math.round(v);\n}\nconsole.log(price(49.7));`,
+            concept: "إرجاع قيم جاهزة للعرض بعد معالجتها، مثل تقريب الأسعار لتبدو أكثر احترافية.",
+            realWorld: "تقريب سعر منتج أو فاتورة لتكون أسهل للقراءة.",
+            breakdown: ["استقبال القيمة.", "تقريبها باستخدام Math.round.", "إرجاع القيمة المقرّبة."],
+            mental: "معالجة ثم تسليم: تأخذ القيمة الخام وتُعيدها جاهزة.",
+            mistake: "تعديل القيمة الأصلية دون حاجة، أو استخدام دالة تقريب غير مناسبة.",
+            pro: "أبقِ الدالة واضحة ومحددة الغرض.",
+            challenge: "استخدم Math.floor بدلاً من round ولاحظ الفرق."
+        }, {
+            title: "38. دمج عدة أدوات Math",
+            level: "Advanced",
+            code: `console.log(Math.max(5, Math.round(4.6)));`,
+            concept: "يمكن تركيب أدوات Math معاً في تعبير واحد، وهذا يُظهر قوة التركيب (Composition).",
+            realWorld: "استخدام أكثر من أداة من صندوق الأدوات لإنجاز مهمة معقدة.",
+            breakdown: ["Math.round(4.6) يُنفذ أولاً ويعطي 5.", "Math.max(5, 5) يُنفذ ويعطي 5.",
+                "النتيجة النهائية تُطبع."
+            ],
+            mental: "النتائج تنتقل بين الدوال كأنها في خط إنتاج.",
+            mistake: "نسيان ترتيب الأقواس أو وضعها بشكل غير صحيح.",
+            pro: "اقرأ التعبير من الداخل للخارج لفهم تسلسل التنفيذ.",
+            challenge: "استخدم Math.min بدلاً من Math.max في نفس التركيب."
+        }, {
+            title: "39. تصميم دوال صغيرة",
+            level: "Advanced",
+            code: `function double(n) { return n * 2; }\nconsole.log(double(7));`,
+            concept: "الدوال الصغيرة التي تؤدي مهمة واحدة هي الأسهل للفهم والاختبار والصيانة، وهذا مبدأ مهم في البرمجة.",
+            realWorld: "تقسيم مشروع كبير إلى مهام صغيرة، كل موظف يؤدي مهمة محددة.",
+            breakdown: ["مهمة واحدة فقط: مضاعفة الرقم.", "نتيجة واضحة ومباشرة.",
+                "سهولة اختبار الدالة لأنها صغيرة ومحددة."
+            ],
+            mental: "البساطة قوة؛ الدالة الصغيرة أقل عرضة للأخطاء.",
+            mistake: "إنشاء دالة ضخمة تؤدي مهام كثيرة مما يجعلها معقدة.",
+            pro: "اجعل كل دالة تؤدي مهمة محددة وواحدة فقط (Single Responsibility).",
+            challenge: "أنشئ دالة triple تضاعف الرقم ثلاث مرات."
+        }, {
+            title: "40. مشروع نهائي: آلة أرقام عشوائية 🚀",
+            level: "Advanced",
+            code: `function randomScore() {\n  return Math.floor(Math.random() * 100) + 1;\n}\nconsole.log(randomScore());`,
+            concept: "دمج الدوال وMath لبناء حلول حقيقية، مثل توليد درجات أو نقاط تلقائياً في التطبيقات.",
+            realWorld: "توليد درجات اختبار عشوائية للممارسة، أو توليد نقاط في لعبة.",
+            breakdown: ["إنشاء دالة مخصصة.", "استخدام Math.random مع الضرب والتنزيل والإزاحة.",
+                "إرجاع النتيجة الجاهزة للاستخدام."
+            ],
+            mental: "الدوال تنظّم المنطق وتجعله قابلاً لإعادة الاستخدام، وMath توفر الأدوات الرياضية.",
+            mistake: "نسيان حدود النطاق أو استخدام قيم خاطئة.",
+            pro: "ادمج الأدوات معاً لبناء مشاريع كاملة ومتكاملة.",
+            challenge: "أنشئ دالة تعطي أعلى رقم بين نتيجتين عشوائيتين (استخدم randomScore مرتين ومقارنة)."
+        }];
+
+
+
+        // --- ثانياً: مصفوفة الأسئلة التفاعلية كاملة (50 سؤالاً فريداً ومطوراً) ---
+        const quizData = [{
+            q: "ما هي الدالة (Function) في JavaScript؟",
+            opts: ["مجموعة أوامر يمكن إعادة استخدامها", "نوع خاص من المتغيرات فقط", "أداة لتغيير ألوان الصفحة فقط",
+                "طريقة لحذف البيانات"
+            ],
+            ans: 0,
+            hint: "الدالة تجمع عدة أوامر في مكان واحد ويمكن استدعاؤها متى شئت."
+        }, {
+            q: "ما الكلمة المفتاحية المستخدمة لإنشاء دالة؟",
+            opts: ["create", "func", "function", "define"],
+            ans: 2,
+            hint: "تبدأ معظم الدوال بهذه الكلمة في JavaScript."
+        }, {
+            q: "ماذا يحدث عند إنشاء دالة دون استدعائها؟",
+            opts: ["تنفذ فوراً", "تعمل مرة واحدة فقط", "لا تنفذ حتى يتم استدعاؤها", "تسبب خطأ"],
+            ans: 2,
+            hint: "الدالة تحتاج إلى تشغيل؛ التعريف لا يعني التنفيذ."
+        }, {
+            q: "ما المقصود بـ Parameters؟",
+            opts: ["قيم يتم إرجاعها من الدالة", "متغيرات تستقبل البيانات داخل الدالة", "أنواع أخطاء برمجية",
+                "تعليقات داخل الكود"
+            ],
+            ans: 1,
+            hint: "توجد بين الأقواس عند تعريف الدالة."
+        }, {
+            q: "ما المقصود بـ Arguments؟",
+            opts: ["القيم المرسلة عند استدعاء الدالة", "اسم الدالة", "القيم المعادة", "المتغيرات العامة"],
+            ans: 0,
+            hint: "يتم تمريرها عند تشغيل الدالة."
+        }, {
+            q: "كم Parameter يمكن أن تحتوي الدالة؟",
+            opts: ["واحد فقط", "اثنان فقط", "عدد غير محدود تقريباً", "خمسة فقط"],
+            ans: 2,
+            hint: "يمكنك إضافة أكثر من معامل حسب الحاجة."
+        }, {
+            q: "ما وظيفة return؟",
+            opts: ["إيقاف المتصفح", "إرجاع قيمة من الدالة", "طباعة البيانات فقط", "إنشاء متغير جديد"],
+            ans: 1,
+            hint: "تعيد النتيجة إلى خارج الدالة."
+        }, {
+            q: "ماذا يحدث بعد تنفيذ return داخل الدالة؟",
+            opts: ["يستمر التنفيذ", "تتوقف الدالة", "تعاد كتابة الكود", "يحذف المتغير"],
+            ans: 1,
+            hint: "تعتبر نقطة خروج نهائية."
+        }, {
+            q: "أيهما يعيد قيمة يمكن تخزينها؟",
+            opts: ["console.log", "alert", "return", "prompt"],
+            ans: 2,
+            hint: "يستخدم للحصول على نتيجة من الدالة."
+        }, {
+            q: "ما ناتج الدالة التالية؟ function add(a,b){ return a+b; } عند استدعائها بـ add(2,3)",
+            opts: ["5", "6", "23", "خطأ"],
+            ans: 0,
+            hint: "عملية جمع بسيطة 2+3=5."
+        }, {
+            q: "ما فائدة إعادة استخدام الدوال؟",
+            opts: ["تقليل تكرار الكود", "زيادة الأخطاء", "إبطاء البرنامج", "حذف المتغيرات"],
+            ans: 0,
+            hint: "اكتب مرة واستخدم كثيراً."
+        }, {
+            q: "ما هو الكائن Math؟",
+            opts: ["كائن للرسوميات", "كائن رياضي مدمج", "مصفوفة", "نوع بيانات"],
+            ans: 1,
+            hint: "يحتوي على أدوات رياضية جاهزة."
+        }, {
+            q: "ما وظيفة Math.round()؟",
+            opts: ["تقريب لأقرب عدد صحيح", "إزالة الرقم", "تحويل النص", "إيجاد أكبر قيمة"],
+            ans: 0,
+            hint: "يعتمد على قيمة الكسر."
+        }, {
+            q: "ما ناتج Math.round(4.7)؟",
+            opts: ["4", "5", "6", "7"],
+            ans: 1,
+            hint: "يقرب للأقرب."
+        }, {
+            q: "ما ناتج Math.round(4.2)؟",
+            opts: ["4", "5", "3", "2"],
+            ans: 0,
+            hint: "الجزء العشري أقل من 0.5."
+        }, {
+            q: "ما وظيفة Math.floor()؟",
+            opts: ["التقريب للأعلى", "إيجاد المتوسط", "النزول لأقرب عدد صحيح أصغر", "الضرب"],
+            ans: 2,
+            hint: "تخيل أرضية تحت الرقم."
+        }, {
+            q: "ما ناتج Math.floor(8.9)؟",
+            opts: ["9", "8", "7", "10"],
+            ans: 1,
+            hint: "تنزل دائماً للأسفل."
+        }, {
+            q: "ما الفرق الأساسي بين Math.round و Math.floor؟",
+            opts: ["لا يوجد فرق", "round يقرب و floor ينزل للأسفل دائماً", "floor يرفع للأعلى", "round يحذف الكسر"],
+            ans: 1,
+            hint: "أحدهما يعتمد على الأقرب والآخر ثابت."
+        }, {
+            q: "ما وظيفة Math.max()؟",
+            opts: ["إيجاد المتوسط", "إيجاد أصغر قيمة", "إيجاد أكبر قيمة", "التقريب"],
+            ans: 2,
+            hint: "تبحث عن الفائز."
+        }, {
+            q: "ما ناتج Math.max(2,8,5)؟",
+            opts: ["2", "5", "8", "15"],
+            ans: 2,
+            hint: "اختر الأكبر بينهم."
+        }, {
+            q: "ما وظيفة Math.min()؟",
+            opts: ["إيجاد أصغر قيمة", "إيجاد أكبر قيمة", "إيجاد المتوسط", "إزالة الكسور"],
+            ans: 0,
+            hint: "عكس Math.max."
+        }, {
+            q: "ما ناتج Math.min(2,8,5)؟",
+            opts: ["2", "5", "8", "15"],
+            ans: 0,
+            hint: "ابحث عن الأصغر."
+        }, {
+            q: "ما وظيفة Math.random()؟",
+            opts: ["إرجاع رقم عشوائي", "إرجاع أكبر رقم", "التقريب", "الجمع"],
+            ans: 0,
+            hint: "مفيد للألعاب."
+        }, {
+            q: "ما نطاق القيم التي تنتجها Math.random()؟",
+            opts: ["من 1 إلى 10", "من 0 إلى 1", "من 1 إلى 100", "أي رقم صحيح"],
+            ans: 1,
+            hint: "تشمل الصفر ولا تصل إلى الواحد."
+        }, {
+            q: "كيف نحصل على رقم عشوائي من 0 إلى 9؟",
+            opts: ["Math.random(10)", "Math.floor(Math.random()*10)", "Math.round(10)", "Math.max(10)"],
+            ans: 1,
+            hint: "نحتاج floor لتنزيل الكسور."
+        }, {
+            q: "كيف نحصل على رقم عشوائي من 1 إلى 10؟",
+            opts: ["Math.floor(Math.random()*10)+1", "Math.random()+10", "Math.max(1,10)", "Math.round(10)"],
+            ans: 0,
+            hint: "أضف 1 في النهاية."
+        }, {
+            q: "لماذا نستخدم Math.floor مع Math.random؟",
+            opts: ["لإزالة الكسور", "لزيادة السرعة فقط", "لطباعة الرقم", "لحذف الرقم"],
+            ans: 0,
+            hint: "الحصول على أعداد صحيحة."
+        }, {
+            q: "أي دالة مناسبة لحساب مجموع رقمين؟",
+            opts: ["function sum(a,b){return a+b;}", "function sum(){console.log();}", "Math.max()",
+                "Math.random()"
+            ],
+            ans: 0,
+            hint: "تحتاج return لإرجاع الناتج."
+        }, {
+            q: "ما فائدة وضع العمليات الحسابية داخل دوال؟",
+            opts: ["تنظيم الكود", "تقليل إعادة الكتابة", "سهولة الاستخدام", "جميع ما سبق"],
+            ans: 3,
+            hint: "كل الإجابات صحيحة."
+        }, {
+            q: "هل يمكن لدالة استدعاء دالة أخرى؟",
+            opts: ["نعم", "لا", "في المتصفحات فقط", "في Node.js فقط"],
+            ans: 0,
+            hint: "هذا شائع جداً."
+        }, {
+            q: "ما ناتج Math.max(10,20)؟",
+            opts: ["10", "20", "30", "0"],
+            ans: 1,
+            hint: "اختر الأكبر."
+        }, {
+            q: "ما ناتج Math.min(10,20)؟",
+            opts: ["10", "20", "30", "0"],
+            ans: 0,
+            hint: "اختر الأصغر."
+        }, {
+            q: "ما ناتج Math.floor(3.99)؟",
+            opts: ["3", "4", "2", "5"],
+            ans: 0,
+            hint: "تنزل دائماً للأسفل."
+        }, {
+            q: "ما ناتج Math.round(3.5)؟",
+            opts: ["3", "4", "5", "2"],
+            ans: 1,
+            hint: "0.5 أو أكثر ترفع."
+        }, {
+            q: "أي أداة أفضل لاختيار فائز عشوائي؟",
+            opts: ["Math.random", "Math.min", "Math.max", "return"],
+            ans: 0,
+            hint: "نحتاج العشوائية."
+        }, {
+            q: "ماذا تعني إعادة استخدام الدالة؟",
+            opts: ["تشغيلها أكثر من مرة", "حذفها", "نسخها فقط", "إيقافها"],
+            ans: 0,
+            hint: "الدالة يمكن استدعاؤها مرات عديدة."
+        }, {
+            q: "ما أفضل وصف للدالة؟",
+            opts: ["حاوية أوامر قابلة للتشغيل", "متصفح", "قاعدة بيانات", "ملف CSS"],
+            ans: 0,
+            hint: "تجمع منطقاً معيناً."
+        }, {
+            q: "أين توضع Parameters؟",
+            opts: ["بين أقواس الدالة", "داخل التعليقات", "بعد return", "داخل console.log فقط"],
+            ans: 0,
+            hint: "عند تعريف الدالة."
+        }, {
+            q: "هل يمكن للدالة أن تعيد نصاً؟",
+            opts: ["نعم", "لا"],
+            ans: 0,
+            hint: "return لا يقتصر على الأرقام."
+        }, {
+            q: "هل يمكن للدالة أن تعيد رقماً؟",
+            opts: ["نعم", "لا"],
+            ans: 0,
+            hint: "الأرقام من أكثر الاستخدامات شيوعاً."
+        }, {
+            q: "ما ناتج Math.floor(Math.random()*6)+1 غالباً؟",
+            opts: ["رقم من 1 إلى 6", "رقم من 0 إلى 100", "رقم ثابت", "نص"],
+            ans: 0,
+            hint: "يشبه حجر النرد."
+        }, {
+            q: "أي دالة تستخدم لتقريب فاتورة إلى أقرب عدد صحيح؟",
+            opts: ["Math.round", "Math.random", "Math.max", "Math.min"],
+            ans: 0,
+            hint: "التقريب الطبيعي."
+        }, {
+            q: "أي دالة تستخدم لاختيار أقل سعر؟",
+            opts: ["Math.min", "Math.max", "Math.round", "Math.random"],
+            ans: 0,
+            hint: "نبحث عن الأرخص."
+        }, {
+            q: "أي دالة تستخدم لاختيار أعلى درجة؟",
+            opts: ["Math.max", "Math.min", "Math.floor", "Math.random"],
+            ans: 0,
+            hint: "نبحث عن الأعلى."
+        }, {
+            q: "ما أهمية return في الدوال؟",
+            opts: ["إعادة النتيجة للخارج", "إيقاف الإنترنت", "إنشاء متصفح", "حذف البيانات"],
+            ans: 0,
+            hint: "تسلم الناتج."
+        }, {
+            q: "هل يمكن تخزين قيمة return داخل متغير؟",
+            opts: ["نعم", "لا"],
+            ans: 0,
+            hint: "هذا استخدام شائع."
+        }, {
+            q: "ما ناتج const x = Math.round(7.8)؟",
+            opts: ["7", "8", "9", "6"],
+            ans: 1,
+            hint: "الأقرب إلى 8."
+        }, {
+            q: "ما ناتج const x = Math.floor(7.8)؟",
+            opts: ["7", "8", "9", "6"],
+            ans: 0,
+            hint: "انزل للأسفل."
+        }, {
+            q: "أي مفهوم يسمح بإرسال بيانات مختلفة لنفس الدالة؟",
+            opts: ["Parameters", "Comments", "Loops", "Arrays"],
+            ans: 0,
+            hint: "المعاملات تجعل الدالة مرنة."
+        }, {
+            q: "ما الهدف النهائي من استخدام الدوال؟",
+            opts: ["تنظيم الكود وإعادة استخدامه", "إبطاء البرنامج", "زيادة حجم الملف", "حذف المتغيرات"],
+            ans: 0,
+            hint: "من أهم مبادئ البرمجة."
+        }];
+
+        // --- ثالثاً: هيكل الصفحة وتشغيل الواجهة البرمجية بالكامل ---
+        let currentLessonIndex = 0;
+        let currentQuizIndex = 0;
+        let studentAnswers = new Array(quizData.length).fill(null);
+        let studentName = "";
+        let quizTimer = null;
+        let timeLeft = 3600; // 60 دقيقة كاملة بالاختبار
+
+        function loadLesson(index) {
+            const lesson = lessonsData[index];
+            document.getElementById('lesson-progress').innerText = `الدرس ${index + 1} من ${lessonsData.length}`;
+
+            let html = `
+                <h3>${lesson.title}</h3>
+                <span class="badge" style="background-color: #2ea44f; color: #fff;">المستوى: ${lesson.level}</span>
+                
+                <p style="margin-top:15px;"><b>💡 المفهوم البرمجي الأساسي:</b> ${lesson.concept}</p>
+                <div class="info-block"><b>🌍 مثال من الحياة الواقعية:</b> ${lesson.realWorld}</div>
+                
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <span>💻 ساحة كود مستر روبوت التفاعلية</span>
+                        <button class="btn btn-check" style="padding:4px 10px; font-size:0.8rem; margin:0;" onclick="runLessonCode(${index})">تشغيل وفحص الكود ⚡</button>
+                    </div>
+                    <textarea id="code-editor-${index}" class="code-editor">${lesson.code}</textarea>
+                    <div class="console-output">
+                        <div class="console-title">🖥️ لوحة تحكم المتصفح (Console Output):</div>
+                        <div id="console-output-${index}">اضغط على تشغيل لرؤية المخرجات الحية...</div>
+                    </div>
+                </div>
+
+                <h4>📝 تحليل السطور البرمجية خطوة بخطوة:</h4>
+                <ul class="breakdown-list">
+                    ${lesson.breakdown.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+
+                <div class="info-block challenge"><b>🤖 تحدي المهندس أندرو:</b> ${lesson.challenge}</div>
+                <div class="info-block mistake"><b>⚠️ خطأ شائع احذر منه:</b> ${lesson.mistake}</div>
+                <p style="color: var(--accent-color);"><b>🎯 نصيحة المحترفين (Pro-Tip):</b> ${lesson.pro}</p>
+            `;
+
+            document.getElementById('lesson-content-area').innerHTML = html;
+            document.getElementById('prev-lesson-btn').disabled = (index === 0);
+            document.getElementById('next-lesson-btn').disabled = (index === lessonsData.length - 1);
+        }
+
+        function runLessonCode(index) {
+            const editor = document.getElementById(`code-editor-${index}`);
+            const outputDiv = document.getElementById(`console-output-${index}`);
+            const userCode = editor.value;
+
+            let logs = [];
+
+            // حفظ console.log الأصلي
+            const originalLog = console.log;
+
+            // استبدال console.log مؤقتاً
+            console.log = function (...args) {
+                logs.push(args.map(arg => {
+                    if (typeof arg === 'object' && arg !== null) {
+                        return JSON.stringify(arg);
+                    }
+                    return String(arg);
+                }).join(' '));
+            };
+
+            try {
+                // تنفيذ الكود
+                eval(userCode);
+                if (logs.length === 0) {
+                    outputDiv.innerHTML = "<span style='color:var(--warning-color);'>تم تشغيل الكود بنجاح ولكن لا توجد مخرجات للطباعة. أضف console.log() لرؤية النتيجة!</span>";
+                } else {
+                    outputDiv.innerHTML = logs.join('\n');
+                }
+                outputDiv.style.color = "#58a6ff";
+            } catch (err) {
+                outputDiv.innerHTML = "❌ خطأ في الكود البرمجي الخاص بك:\n" + err.message;
+                outputDiv.style.color = "var(--danger-color)";
+            } finally {
+                // إعادة console.log الأصلي
+                console.log = originalLog;
+            }
+        }
+
+        function navigateLesson(direction) {
+            currentLessonIndex += direction;
+            if (currentLessonIndex >= 0 && currentLessonIndex < lessonsData.length) {
+                loadLesson(currentLessonIndex);
+            }
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            if (nameInput === "") {
+                alert("برجاء إدخال اسمك ثلاثي لبدء الاختبار واستخراج التقرير بنجاح! 🚀");
+                return;
+            }
+            studentName = nameInput;
+            document.getElementById('quiz-setup').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('timer-box').style.display = 'block';
+
+            startTimer();
+            loadQuizQuestion(currentQuizIndex);
+        }
+
+        function startTimer() {
+            quizTimer = setInterval(function () {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById('timer-display').innerText =
+                    (mins < 10 ? "0" + mins : mins) + ":" + (secs < 10 ? "0" + secs : secs);
+
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    alert("انتهى وقت الاختبار التلقائي! سيتم تجميع وإرسال إجاباتك الحالية فوراً للتقييم.");
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuizQuestion(index) {
+            const qData = quizData[index];
+            document.getElementById('quiz-progress').innerText = `السؤال ${index + 1} من ${quizData.length}`;
+            document.getElementById('question-title').innerText = `السؤال الحالي رقم (${index + 1}):`;
+
+            let html = `
+                <div style="font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; white-space: pre-wrap; line-height:1.6; color:#ffd700;">${qData.q}</div>
+                
+                <div class="interactive-tab">
+                    <div class="interactive-tab-header" onclick="this.parentElement.classList.toggle('active')">💡 اضغط هنا لإظهار تلميحة المهندس أندرو المساعدة للمساعدة في الحل</div>
+                    <div class="interactive-tab-content">${qData.hint}</div>
+                </div>
+
+                <ul class="options-list">
+                    ${qData.opts.map((opt, oIdx) => `
+                        <li class="option-item" id="opt-item-${oIdx}" onclick="selectOption(${oIdx})">
+                            <input type="radio" name="quiz-opt" id="opt-${oIdx}" value="${oIdx}" ${studentAnswers[index] === oIdx ? 'checked' : ''}>
+                            <label for="opt-${oIdx}" style="cursor:pointer; width:100%; display:block;">${opt}</label>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+
+            document.getElementById('dynamic-quiz-area').innerHTML = html;
+            document.getElementById('feedback-area').innerHTML = "";
+
+            document.getElementById('prev-quiz-btn').disabled = (index === 0);
+            document.getElementById('next-quiz-btn').disabled = (index === quizData.length - 1);
+        }
+
+        function selectOption(optIdx) {
+            document.getElementById(`opt-${optIdx}`).checked = true;
+            studentAnswers[currentQuizIndex] = optIdx;
+        }
+
+        function checkCurrentAnswer() {
+            const selected = studentAnswers[currentQuizIndex];
+            if (selected === null) {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--warning-color);">⚠️ يرجى تحديد إجابة أولاً للتحقق منها!</p>`;
+                return;
+            }
+
+            const correctAns = quizData[currentQuizIndex].ans;
+
+            for (let i = 0; i < quizData[currentQuizIndex].opts.length; i++) {
+                const item = document.getElementById(`opt-item-${i}`);
+                if (item) {
+                    item.classList.remove('correct', 'wrong');
+                    if (i === correctAns) item.classList.add('correct');
+                    else if (i === selected) item.classList.add('wrong');
+                }
+            }
+
+            if (selected === correctAns) {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--success-color);">🎉 إجابة ممتازة وصحيحة عبقري مستر روبوت المطور! تابع للأمام.</p>`;
+            } else {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--danger-color);">❌ إجابة غير دقيقة. راجع التلميحة المساعدة بالأعلى وحاول مجدداً بثقة!</p>`;
+            }
+        }
+
+        function navigateQuiz(direction) {
+            currentQuizIndex += direction;
+            if (currentQuizIndex >= 0 && currentQuizIndex < quizData.length) {
+                loadQuizQuestion(currentQuizIndex);
+            }
+        }
+
+        function submitQuiz() {
+            let unanswered = 0;
+            studentAnswers.forEach(ans => { if (ans === null) unanswered++; });
+
+            if (unanswered > 0) {
+                if (!confirm(`انتبه! لديك ${unanswered} سؤالاً لم تقم بالإجابة عليها بعد في الاختبار الشامل. هل تريد الاستمرار وإنهاء الاختبار بالكامل على أي حال؟`)) {
+                    return;
+                }
+            }
+
+            clearInterval(quizTimer);
+            document.getElementById('timer-box').style.display = 'none';
+
+            let finalScore = 0;
+            let totalQuestions = quizData.length;
+
+            quizData.forEach((quiz, index) => {
+                if (studentAnswers[index] === quiz.ans) {
+                    finalScore++;
+                }
+            });
+
+            let percentage = Math.round((finalScore / totalQuestions) * 100);
+
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('score-summary').innerHTML = `لقد أجبت بشكل صحيح على <b>${finalScore}</b> من أصل <b>${totalQuestions}</b> سؤال بنسبة نجاح بلغت <b>${percentage}%</b>.`;
+
+            document.getElementById('cert-name').innerText = studentName;
+            document.getElementById('cert-score').innerText = `بدرجة تميز بلغت: ${percentage}%`;
+        }
+
+        function shareToWhatsApp() {
+            const targetPhone = "201555772562";
+            const currentScore = document.getElementById('cert-score').innerText.split(': ')[1];
+            const message = `مرحباً مهندس / أندرو، أنا الطالب/الطالبة: ${studentName}.\nهذا تقرير بالواجبات المطلوبة مني( الحصة الرابعة) وقد اجتزت الواجبات بنسبة تميز بلغت ${currentScore}! 🎉🤖`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${targetPhone}&text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.onload = function () {
+            loadLesson(currentLessonIndex);
+        };
+    </script>
+</body>
+
+</html>
